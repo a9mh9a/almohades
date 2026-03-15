@@ -185,7 +185,7 @@
             <button class="close-modal" onclick="closeModal('loginModal')">&times;</button>
             <h2 class="modal-title">دخول الإدارة</h2>
             <!-- منع المتصفح من الملء التلقائي لكلمة المرور -->
-            <div class="input-group"><input type="password" id="adminPass" placeholder="كلمة المرور (admin123)" style="text-align: center;" autocomplete="new-password"></div>
+            <div class="input-group"><input type="password" id="adminPass" placeholder="كلمة المرور (20041020)" style="text-align: center;" autocomplete="new-password"></div>
             <button id="loginSubmitBtn" class="btn-submit">تسجيل الدخول</button>
         </div>
     </div>
@@ -260,7 +260,7 @@
         // --- الإدارة ---
         document.getElementById('lockBtn').addEventListener('click', () => openModal('loginModal'));
         document.getElementById('loginSubmitBtn').addEventListener('click', () => {
-            if(document.getElementById('adminPass').value === "admin123") {
+            if(document.getElementById('adminPass').value === "20041020") {
                 document.body.classList.add('admin-active'); closeModal('loginModal'); document.getElementById('adminPass').value = "";
             } else alert(currentLang === 'ar' ? "كلمة المرور خاطئة!" : "Wrong Password!");
         });
