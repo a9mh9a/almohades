@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المهندس | Al-Muhandis</title>
+    
+    <!-- أيقونة الموقع في التاب (Favicon) -->
+    <link rel="icon" href="images/im01.png" type="image/png">
+
+    <!-- خطوط وأيقونات -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- المتغيرات والتصميم العام --- */
+        :root {
+            --bg-color: #f4f7f6; --text-color: #333; --primary-color: #0056b3; 
+            --secondary-color: #ff9800; --card-bg: #ffffff; --border-color: #ddd; 
+            --danger: #f44336; --success: #4CAF50; --transition: 0.3s ease;
+        }
+        .dark-mode {
+            --bg-color: #121212; --text-color: #f4f7f6; --primary-color: #4dabf7; 
+            --secondary-color: #ffb74d; --card-bg: #1e1e1e; --border-color: #333;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-color); transition: var(--transition); padding-bottom: 70px; display: flex; flex-direction: column; min-height: 100vh;}
+        
+        /* --- إخفاء العناصر الخاصة بالأدمن افتراضياً --- */
+        .admin-only { display: none !important; }
+        body.admin-active .admin-only { display: inline-flex !important; }
+        body.admin-active .admin-only-block { display: block !important; }
+        body.admin-active #lockBtn { display: none !important; }
+
+        /* --- الهيدر واللوكو --- */
+        header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background-color: var(--card-bg); box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+        
+        .logo-container { display: flex; align-items: center; gap: 10px; }
+        .logo-img { height: 40px; width: auto; border-radius: 8px; object-fit: contain; }
+        .logo { font-size: 24px; font-weight: 900; color: var(--primary-color); }
+        
+        .controls { display: flex; align-items: center; gap: 15px; }
+        .controls button { background: none; border: none; font-size: 20px; color: var(--text-color); cursor: pointer; transition: 0.2s; }
+        .controls button:hover { color: var(--secondary-color); }
+        
+        .bell-wrapper { position: relative; display: flex; align-items: center; justify-content: center;}
+        .badge { position: absolute; top: -8px; right: -8px; background: var(--danger); color: white; font-size: 12px; font-weight: bold; padding: 2px 6px; border-radius: 50%; }
+
+        /* --- واجهة المستخدم --- */
+        .search-container { padding: 20px; max-width: 600px; margin: auto; }
+        .search-box { width: 100%; padding: 12px; border-radius: 25px; border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-color); outline: none; text-align: center; font-size: 16px; }
+        
+        section { padding: 20px; margin-bottom: 20px; max-width: 1000px; margin: auto; flex: 1;}
+        .section-header { text-align: center; margin-bottom: 20px; color: var(--primary-color); padding-bottom: 10px; border-bottom: 2px solid var(--border-color); }
+        
+        .grid { display: grid; grid-template-columns: 1fr; gap: 15px; }
+        @media(min-width: 600px) { .grid { grid-template-columns: 1fr 1fr; } }
+        
+        .card { background: var(--card-bg); padding: 20px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); text-align: center; position: relative; overflow: hidden; }
+        
+        /* شريط عرض صور المنتج في الكارت */
+        .prod-images { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; margin-top: 15px; }
+        .prod-images img { width: 100px; height: 100px; object-fit: cover; border-radius: 8px; cursor: pointer; border: 1px solid var(--border-color); flex-shrink: 0; transition: 0.2s; }
+        .prod-images img:hover { transform: scale(1.05); border-color: var(--secondary-color); }
+        .prod-images::-webkit-scrollbar { height: 6px; }
+        .prod-images::-webkit-scrollbar-thumb { background: var(--secondary-color); border-radius: 10px; }
+        
+        form { background: var(--card-bg); padding: 25px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .input-group { margin-bottom: 15px; text-align: right; }
+        html[dir="ltr"] .input-group { text-align: left; }
+        .input-group label { display: block; margin-bottom: 8px; font-weight: bold; }
+        .input-group input, .input-group select { width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-color); color: var(--text-color); font-size: 16px; }
+        .btn-submit { width: 100%; padding: 15px; background: var(--secondary-color); color: #fff; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        
+        .whatsapp-btn { position: fixed; bottom: 20px; right: 20px; background: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 30px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); text-decoration: none; z-index: 50; }
+        html[dir="ltr"] .whatsapp-btn { right: auto; left: 20px; }
+
+        /* --- النوافذ المنبثقة (Modals) --- */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); display: none; justify-content: center; align-items: center; z-index: 1000; opacity: 0; transition: opacity 0.3s ease; }
+        .modal-overlay.active { display: flex; opacity: 1; }
+        .modal-box { background: var(--card-bg); width: 90%; max-width: 500px; max-height: 90vh; overflow-y: auto; padding: 25px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); position: relative; animation: slideDown 0.3s ease; }
+        @keyframes slideDown { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        
+        .close-modal { position: absolute; top: 15px; left: 15px; font-size: 28px; color: var(--text-color); background: none; border: none; cursor: pointer; z-index: 10;}
+        html[dir="ltr"] .close-modal { left: auto; right: 15px; }
+        .modal-title { margin-bottom: 20px; color: var(--primary-color); border-bottom: 2px solid var(--border-color); padding-bottom: 10px; text-align: center;}
+
+        /* نافذة عرض الصورة بحجم كامل (Lightbox) */
+        #imageViewerModal .modal-box { background: transparent; box-shadow: none; max-width: 90%; text-align: center; padding: 0; overflow: visible;}
+        #imageViewerModal .close-modal { color: white; top: -40px; right: 0; left: auto; text-shadow: 0 2px 5px rgba(0,0,0,0.5); font-size: 35px;}
+        #fullScreenImage { max-width: 100%; max-height: 80vh; border-radius: 10px; object-fit: contain; }
+
+        /* أزرار وجداول الأدمن */
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+        th, td { padding: 10px; text-align: center; border-bottom: 1px solid var(--border-color); color: var(--text-color); }
+        .btn-sm { padding: 6px 10px; border: none; border-radius: 5px; color: white; cursor: pointer; font-size: 12px; }
+        .btn-del { background: var(--danger); }
+        .btn-add-prod { background: var(--success); color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; margin-bottom: 15px; display: inline-flex; align-items: center; gap: 8px; width: 100%; justify-content: center; font-size: 16px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);}
+        .empty-msg { text-align: center; color: #888; font-style: italic; width: 100%; grid-column: 1 / -1; }
+        
+        @keyframes flash { 0% { background-color: rgba(255, 152, 0, 0.3); } 100% { background-color: transparent; } }
+        .flashing { animation: flash 0.8s infinite alternate !important; }
+
+        /* حقوق الموقع */
+        footer { text-align: center; padding: 20px; font-size: 14px; color: #888; border-top: 1px solid var(--border-color); margin-top: auto; }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== الهيدر ==================== -->
+    <header>
+        <div class="logo-container">
+            <!-- مسار الصورة النسبي للوكو -->
+            <img src="images/im00.png" alt="لوكو المهندس" class="logo-img" onerror="this.style.display='none'">
+            <div class="logo" id="logoText">المهندس</div>
+        </div>
+        <div class="controls">
+            <button id="langBtn" title="تغيير اللغة">EN</button>
+            <button id="themeBtn" title="الوضع الليلي"><i class="fas fa-moon" id="themeIcon"></i></button>
+            <button id="lockBtn" title="دخول الإدارة"><i class="fas fa-lock" style="font-size: 16px; color: #888;"></i></button>
+            <button id="bellBtn" class="admin-only bell-wrapper" title="طلبات الزبائن">
+                <i class="fas fa-bell"></i><span class="badge" id="orderBadge">0</span>
+            </button>
+            <button id="logoutBtn" class="admin-only" title="تسجيل الخروج"><i class="fas fa-sign-out-alt" style="color: var(--danger);"></i></button>
+        </div>
+    </header>
+
+    <!-- تم إضافة autocomplete="off" لمنع المتصفح من كتابة admin في البحث -->
+    <div class="search-container">
+        <input type="text" class="search-box" id="searchInput" placeholder="ابحث عن منتج..." autocomplete="off" name="searchField">
+    </div>
+
+    <!-- ==================== القسم الوحيد المتبقي: كاميرات المراقبة ==================== -->
+    <section>
+        <h2 class="section-header" id="sec1Title"><i class="fas fa-video"></i> قسم كاميرات المراقبة</h2>
+        
+        <!-- زر إضافة منتج (للأدمن فقط) -->
+        <button id="openAddProdBtn" class="admin-only admin-only-block btn-add-prod">
+            <i class="fas fa-plus-circle"></i> إضافة منتج جديد
+        </button>
+
+        <div class="grid" id="camerasContainer">
+            <p class="empty-msg">جاري التحميل...</p>
+        </div>
+    </section>
+
+    <!-- ==================== نموذج الطلب الشامل ==================== -->
+    <section>
+        <h2 id="orderTitle" class="section-header">اطلب خدمة الآن</h2>
+        <form id="orderForm" autocomplete="off">
+            <div class="input-group"><label id="lblNmae">الاسم الكامل</label><input type="text" id="custName" required autocomplete="off"></div>
+            <div class="input-group"><label id="lblPhone">رقم الهاتف (واتساب)</label><input type="tel" id="custPhone" required autocomplete="off"></div>
+            <div class="input-group">
+                <label id="lblService">نوع الخدمة / المنتج المطلوب</label>
+                <select id="custService" required>
+                    <option id="opt1" value="كاميرات مراقبة">كاميرات مراقبة</option>
+                    <option id="opt2" value="مشاريع تخرج">مشاريع تخرج</option>
+                    <option id="opt3" value="كتابة بحوث">كتابة بحوث</option>
+                    <option id="opt4" value="خدمة أخرى">خدمة أخرى (سيتم التحديد عبر الواتساب)</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-submit" id="btnSubmit">إرسال الطلب</button>
+        </form>
+    </section>
+
+    <!-- زر الواتساب مرتبط برقمك المباشر -->
+    <a href="https://wa.me/9647801186074" target="_blank" class="whatsapp-btn"><i class="fab fa-whatsapp"></i></a>
+
+    <!-- الفوتر (حقوق الموقع) -->
+    <footer id="copyrightText">جميع الحقوق محفوظة لدى مكتب المهندس &copy; 2026</footer>
+
+    <!-- ==================== النوافذ المنبثقة (Modals) ==================== -->
+    
+    <!-- 1. مستعرض الصور (Lightbox) -->
+    <div class="modal-overlay" id="imageViewerModal" style="z-index: 2000;">
+        <div class="modal-box">
+            <button class="close-modal" onclick="closeModal('imageViewerModal')">&times;</button>
+            <img id="fullScreenImage" src="" alt="صورة المنتج">
+        </div>
+    </div>
+
+    <!-- 2. تسجيل دخول الإدارة -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal-box" style="text-align: center;">
+            <button class="close-modal" onclick="closeModal('loginModal')">&times;</button>
+            <h2 class="modal-title">دخول الإدارة</h2>
+            <!-- منع المتصفح من الملء التلقائي لكلمة المرور -->
+            <div class="input-group"><input type="password" id="adminPass" placeholder="كلمة المرور (admin123)" style="text-align: center;" autocomplete="new-password"></div>
+            <button id="loginSubmitBtn" class="btn-submit">تسجيل الدخول</button>
+        </div>
+    </div>
+
+    <!-- 3. إضافة منتج جديد (كاميرات) -->
+    <div class="modal-overlay" id="addProdModal">
+        <div class="modal-box">
+            <button class="close-modal" onclick="closeModal('addProdModal')">&times;</button>
+            <h2 class="modal-title"><i class="fas fa-box-open"></i> إضافة منتج جديد</h2>
+            
+            <div class="input-group"><input type="text" id="pAr" placeholder="اسم المنتج (عربي)" required></div>
+            <div class="input-group"><input type="text" id="pEn" placeholder="اسم المنتج (انجليزي)" required></div>
+            <div class="input-group"><input type="number" id="pPrice" placeholder="السعر ($)" required></div>
+            <div class="input-group"><input type="text" id="dAr" placeholder="الوصف (عربي)" required></div>
+            <div class="input-group"><input type="text" id="dEn" placeholder="الوصف (انجليزي)" required></div>
+            
+            <!-- حقل اختيار الصور المتعددة -->
+            <div class="input-group">
+                <label>صور المنتج (يمكنك اختيار أكثر من صورة):</label>
+                <input type="file" id="pImages" accept="image/*" multiple style="background: var(--card-bg);">
+            </div>
+            
+            <button id="saveProdBtn" class="btn-submit" style="background: var(--success);">حفظ ونشر</button>
+        </div>
+    </div>
+
+    <!-- 4. طلبات الزبائن -->
+    <div class="modal-overlay" id="ordersModal">
+        <div class="modal-box" style="max-width: 600px;">
+            <button class="close-modal" onclick="closeModal('ordersModal')">&times;</button>
+            <h2 class="modal-title"><i class="fas fa-inbox"></i> طلبات الزبائن (<span id="ordersCountText">0</span>)</h2>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead><tr><th>الاسم</th><th>الهاتف</th><th>الطلب</th><th>إجراء</th></tr></thead>
+                    <tbody id="ordersTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== سكربت العمليات و Firebase ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+        import { getDatabase, ref, push, onValue, remove, onChildAdded } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDsb2JDEacgF9qYXpkLo0h5YhRVneM5M5s", authDomain: "almohandes-a8f22.firebaseapp.com",
+            databaseURL: "https://almohandes-a8f22-default-rtdb.firebaseio.com", projectId: "almohandes-a8f22",
+            storageBucket: "almohandes-a8f22.firebasestorage.app", messagingSenderId: "486128237931",
+            appId: "1:486128237931:web:2a631f78f46760302ea02e"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        let currentLang = 'ar';
+        let productsData = {};
+        let ordersData = {};
+        const alertSound = new Audio('https://actions.google.com/sounds/v1/alarms/beep_short.ogg');
+        let isInitialOrderLoad = true;
+
+        // --- إدارة النوافذ ---
+        window.openModal = function(id) { document.getElementById(id).classList.add('active'); }
+        window.closeModal = function(id) { document.getElementById(id).classList.remove('active'); }
+        
+        // فتح الصورة بحجم كامل
+        window.viewImage = function(src) {
+            document.getElementById('fullScreenImage').src = src;
+            openModal('imageViewerModal');
+        }
+
+        // --- الإدارة ---
+        document.getElementById('lockBtn').addEventListener('click', () => openModal('loginModal'));
+        document.getElementById('loginSubmitBtn').addEventListener('click', () => {
+            if(document.getElementById('adminPass').value === "admin123") {
+                document.body.classList.add('admin-active'); closeModal('loginModal'); document.getElementById('adminPass').value = "";
+            } else alert(currentLang === 'ar' ? "كلمة المرور خاطئة!" : "Wrong Password!");
+        });
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            if(confirm(currentLang === 'ar' ? "تسجيل الخروج؟" : "Logout?")) document.body.classList.remove('admin-active');
+        });
+
+        // --- الترجمة ---
+        const texts = {
+            ar: { 
+                logo: "المهندس", search: "ابحث عن منتج...", sec1: "قسم كاميرات المراقبة", ordT: "اطلب خدمة الآن", 
+                lblN: "الاسم", lblP: "الهاتف", lblS: "الخدمة المطلوبة", btn: "إرسال الطلب", msgS: "تم إرسال الطلب بنجاح!",
+                copy: "جميع الحقوق محفوظة لمكتب المهندس &copy; 2026"
+            },
+            en: { 
+                logo: "Al-Muhandis", search: "Search products...", sec1: "Security Cameras", ordT: "Order Now", 
+                lblN: "Name", lblP: "Phone", lblS: "Required Service", btn: "Submit Order", msgS: "Order Sent Successfully!",
+                copy: "All rights reserved to Al-Muhandis Office &copy; 2026"
+            }
+        };
+
+        document.getElementById('langBtn').addEventListener('click', () => {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            document.documentElement.lang = currentLang; document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            document.getElementById('langBtn').innerText = currentLang === 'ar' ? 'EN' : 'عربي';
+            updateTexts(); renderProducts();
+        });
+
+        document.getElementById('themeBtn').addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            document.getElementById('themeIcon').className = document.body.classList.contains('dark-mode') ? 'fas fa-sun' : 'fas fa-moon';
+        });
+
+        function updateTexts() {
+            const t = texts[currentLang];
+            document.getElementById('logoText').innerText = t.logo; document.getElementById('searchInput').placeholder = t.search;
+            document.getElementById('sec1Title').innerHTML = `<i class="fas fa-video"></i> ${t.sec1}`;
+            document.getElementById('orderTitle').innerText = t.ordT; document.getElementById('lblNmae').innerText = t.lblN;
+            document.getElementById('lblPhone').innerText = t.lblP; document.getElementById('lblService').innerText = t.lblS;
+            document.getElementById('btnSubmit').innerText = t.btn;
+            document.getElementById('copyrightText').innerHTML = t.copy;
+        }
+
+        // --- قراءة الصور كـ Base64 ---
+        async function getBase64Files(files) {
+            const promises = Array.from(files).map(file => {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.readAsDataURL(file);
+                    reader.onload = () => resolve(reader.result);
+                    reader.onerror = error => reject(error);
+                });
+            });
+            return Promise.all(promises);
+        }
+
+        // --- إضافة منتج ---
+        document.getElementById('openAddProdBtn').addEventListener('click', () => openModal('addProdModal'));
+        document.getElementById('saveProdBtn').addEventListener('click', async () => {
+            const btn = document.getElementById('saveProdBtn');
+            const titleAr = document.getElementById('pAr').value;
+            const price = document.getElementById('pPrice').value;
+
+            if(!titleAr || !price) { alert("يرجى إدخال الاسم والسعر!"); return; }
+
+            btn.disabled = true; btn.innerText = "جاري رفع الصور والحفظ...";
+            
+            try {
+                // تحويل الصور المرفقة
+                const fileInput = document.getElementById('pImages');
+                let imagesBase64 =[];
+                if(fileInput.files.length > 0) {
+                    imagesBase64 = await getBase64Files(fileInput.files);
+                }
+
+                const newProd = {
+                    titleAr: titleAr, titleEn: document.getElementById('pEn').value,
+                    price: price, descAr: document.getElementById('dAr').value,
+                    descEn: document.getElementById('dEn').value,
+                    images: imagesBase64 // تخزين مصفوفة الصور
+                };
+
+                await push(ref(db, 'products'), newProd);
+                document.querySelectorAll('#addProdModal input').forEach(i => i.value = '');
+                closeModal('addProdModal');
+            } catch (error) {
+                alert("حدث خطأ أثناء الحفظ!");
+                console.error(error);
+            } finally {
+                btn.disabled = false; btn.innerText = "حفظ ونشر";
+            }
+        });
+
+        // --- عرض المنتجات ---
+        onValue(ref(db, 'products'), (snapshot) => { productsData = snapshot.val() || {}; renderProducts(); });
+
+        function renderProducts() {
+            const container = document.getElementById('camerasContainer');
+            container.innerHTML = '';
+            const keys = Object.keys(productsData);
+
+            if(keys.length === 0) { container.innerHTML = `<p class="empty-msg">${currentLang==='ar'?'لا توجد منتجات حالياً.':'No products.'}</p>`; return; }
+
+            keys.forEach(key => {
+                const prod = productsData[key];
+                const title = currentLang === 'ar' ? prod.titleAr : prod.titleEn;
+                const desc = currentLang === 'ar' ? prod.descAr : prod.descEn;
+                
+                // توليد صور المنتج إذا وجدت
+                let imagesHtml = '';
+                if(prod.images && prod.images.length > 0) {
+                    imagesHtml = `<div class="prod-images">`;
+                    prod.images.forEach(img => {
+                        imagesHtml += `<img src="${img}" onclick="viewImage('${img}')" title="اضغط للتكبير">`;
+                    });
+                    imagesHtml += `</div>`;
+                }
+
+                container.innerHTML += `
+                    <div class="card searchable-item">
+                        <button class="admin-only btn-sm btn-del" style="position: absolute; top: 10px; left: 10px; z-index: 10;" onclick="window.delProd('${key}')"><i class="fas fa-trash"></i> حذف</button>
+                        <h3 style="margin-top: 15px;">${title}</h3>
+                        <h2 style="color: var(--secondary-color); margin: 5px 0;">$${prod.price}</h2>
+                        <p>${desc}</p>
+                        ${imagesHtml} <!-- عرض الصور هنا -->
+                    </div>
+                `;
+            });
+        }
+
+        window.delProd = (key) => { if(confirm("حذف المنتج؟")) remove(ref(db, `products/${key}`)); };
+
+        // --- الطلبات ---
+        document.getElementById('orderForm').addEventListener('submit', async (e) => {
+            e.preventDefault(); const btn = document.getElementById('btnSubmit'); btn.disabled = true; btn.innerText = "جاري...";
+            try {
+                await push(ref(db, 'orders'), {
+                    name: document.getElementById('custName').value, phone: document.getElementById('custPhone').value,
+                    service: document.getElementById('custService').value, timestamp: new Date().toLocaleString()
+                });
+                alert(texts[currentLang].msgS); e.target.reset();
+            } catch (e) { alert("خطأ"); } finally { btn.disabled = false; btn.innerText = texts[currentLang].btn; }
+        });
+
+        document.getElementById('bellBtn').addEventListener('click', () => openModal('ordersModal'));
+        onValue(ref(db, 'orders'), (snapshot) => {
+            ordersData = snapshot.val() || {}; const tbody = document.getElementById('ordersTableBody'); tbody.innerHTML = '';
+            const keys = Object.keys(ordersData); document.getElementById('orderBadge').innerText = keys.length; document.getElementById('ordersCountText').innerText = keys.length;
+            keys.reverse().forEach(key => {
+                const o = ordersData[key];
+                tbody.innerHTML += `<tr><td>${o.name}</td><td><a href="https://wa.me/${o.phone}" target="_blank" style="color:#25D366; font-weight:bold;">${o.phone}</a></td><td>${o.service}</td><td><button class="btn-sm btn-del" onclick="window.delOrder('${key}')"><i class="fas fa-trash"></i></button></td></tr>`;
+            });
+        });
+        window.delOrder = (key) => { if(confirm("حذف الطلب؟")) remove(ref(db, `orders/${key}`)); };
+        onChildAdded(ref(db, 'orders'), () => {
+            if(!isInitialOrderLoad && document.body.classList.contains('admin-active')) {
+                alertSound.play().catch(e=>{}); document.body.classList.add('flashing'); setTimeout(() => document.body.classList.remove('flashing'), 2000);
+            }
+        });
+        setTimeout(() => { isInitialOrderLoad = false; }, 3000);
+
+        // بحث
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const val = e.target.value.toLowerCase();
+            document.querySelectorAll('.searchable-item').forEach(el => { el.style.display = el.innerText.toLowerCase().includes(val) ? 'block' : 'none'; });
+        });
+    </script>
+</body>
+</html>
