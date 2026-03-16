@@ -78,7 +78,6 @@
         .u-card .image_container img { width: 100%; height: 100%; object-fit: cover; transition: 0.3s; }
         .u-card .image_container img:hover { transform: scale(1.05); }
 
-        /* أيقونة الكاميرا الافتراضية في حال عدم وجود صورة */
         .u-card .image_container .default-svg { width: 4rem; fill: var(--border-color); }
 
         .u-card .title { font-size: 1.2rem; font-weight: 700; color: var(--primary-color); text-transform: capitalize; margin-top: 5px; text-align: right;}
@@ -87,7 +86,7 @@
         .u-card .desc-text { font-size: 0.9rem; color: var(--text-color); line-height: 1.5; text-align: right;}
         html[dir="ltr"] .u-card .desc-text { text-align: left; }
 
-        .u-card .size { margin-top: 10px; text-align: right;}
+        .u-card .size { margin-top: auto; text-align: right;}
         html[dir="ltr"] .u-card .size { text-align: left; }
         
         .u-card .size > span { font-size: 0.85rem; color: var(--text-color); font-weight: bold; margin-bottom: 5px; display: block;}
@@ -117,7 +116,6 @@
 
         .u-card .price { font-size: 1.8rem; font-weight: 900; color: var(--secondary-color); direction: ltr; }
         
-        /* شريط عرض الصور المصغرة */
         .prod-images { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; margin-top: 10px; }
         .prod-images img { width: 70px; height: 70px; object-fit: cover; border-radius: 8px; cursor: pointer; border: 1px solid var(--border-color); flex-shrink: 0; transition: 0.2s; }
         .prod-images img:hover { transform: scale(1.05); border-color: var(--secondary-color); }
@@ -185,9 +183,9 @@
         <input type="text" class="search-box" id="searchInput" placeholder="ابحث عن منتج..." autocomplete="off" name="searchField">
     </div>
 
-    <!-- ==================== قسم كاميرات المراقبة ==================== -->
+    <!-- ==================== قسم كاميرات المراقبة والمنتجات ==================== -->
     <section>
-        <h2 class="section-header" id="sec1Title"><i class="fas fa-video"></i> قسم كاميرات المراقبة</h2>
+        <h2 class="section-header" id="sec1Title"><i class="fas fa-video"></i> قسم الكاميرات والملحقات</h2>
         
         <button id="openAddProdBtn" class="admin-only admin-only-block btn-add-prod">
             <i class="fas fa-plus-circle"></i> إضافة منتج جديد
@@ -208,7 +206,7 @@
             <div class="input-group">
                 <label id="lblService">نوع الخدمة / المنتج المطلوب</label>
                 <select id="custService" required>
-                    <option id="opt1" value="كاميرات مراقبة">كاميرات مراقبة</option>
+                    <option id="opt1" value="كاميرات مراقبة">كاميرات مراقبة وملحقاتها</option>
                     <option id="opt2" value="مشاريع تخرج">مشاريع تخرج</option>
                     <option id="opt3" value="كتابة بحوث">كتابة بحوث</option>
                     <option id="opt4" value="خدمة أخرى">خدمة أخرى (سيتم التحديد عبر الواتساب)</option>
@@ -242,19 +240,35 @@
         </div>
     </div>
 
-    <!-- إضافة منتج جديد (محدث لدعم الكوالتي والأسعار المتعددة) -->
+    <!-- إضافة منتج جديد -->
     <div class="modal-overlay" id="addProdModal">
         <div class="modal-box">
             <button class="close-modal" onclick="closeModal('addProdModal')">&times;</button>
             <h2 class="modal-title"><i class="fas fa-box-open"></i> إضافة منتج جديد</h2>
             
-            <div class="input-group"><input type="text" id="pAr" placeholder="اسم الكاميرا/المنتج (عربي)" required></div>
-            <div class="input-group"><input type="text" id="pEn" placeholder="اسم الكاميرا/المنتج (انجليزي)" required></div>
+            <!-- اختيار نوع المنتج -->
+            <div class="input-group">
+                <label>نوع المنتج:</label>
+                <select id="pType" onchange="togglePriceInputs()">
+                    <option value="camera">كاميرا (تحتوي على دقات 2, 4, 6 ميكا)</option>
+                    <option value="other">ملحق أو جهاز آخر (سعر واحد ثابت)</option>
+                </select>
+            </div>
+
+            <div class="input-group"><input type="text" id="pAr" placeholder="اسم المنتج (عربي)" required></div>
+            <div class="input-group"><input type="text" id="pEn" placeholder="اسم المنتج (انجليزي)" required></div>
             
-            <!-- الأسعار المتعددة -->
-            <div class="input-group"><input type="number" id="pPrice2" placeholder="السعر لدقة 2 ميكا (د.ع)" required></div>
-            <div class="input-group"><input type="number" id="pPrice4" placeholder="السعر لدقة 4 ميكا (د.ع)" required></div>
-            <div class="input-group"><input type="number" id="pPrice6" placeholder="السعر لدقة 6 ميكا (د.ع)" required></div>
+            <!-- قسم الأسعار للكاميرا -->
+            <div id="cameraPrices">
+                <div class="input-group"><input type="number" id="pPrice2" placeholder="السعر لدقة 2 ميكا (د.ع)"></div>
+                <div class="input-group"><input type="number" id="pPrice4" placeholder="السعر لدقة 4 ميكا (د.ع)"></div>
+                <div class="input-group"><input type="number" id="pPrice6" placeholder="السعر لدقة 6 ميكا (د.ع)"></div>
+            </div>
+
+            <!-- قسم السعر لمنتج آخر -->
+            <div id="otherPrice" style="display: none;">
+                <div class="input-group"><input type="number" id="pPriceSingle" placeholder="سعر المنتج (د.ع)"></div>
+            </div>
             
             <div class="input-group"><input type="text" id="dAr" placeholder="الوصف (عربي)" required></div>
             <div class="input-group"><input type="text" id="dEn" placeholder="الوصف (انجليزي)" required></div>
@@ -307,7 +321,19 @@
         window.closeModal = function(id) { document.getElementById(id).classList.remove('active'); }
         window.viewImage = function(src) { document.getElementById('fullScreenImage').src = src; openModal('imageViewerModal'); }
 
-        // دالة تغيير السعر داخل الكارت عند الضغط على الكوالتي
+        // دالة تبديل حقول السعر حسب نوع المنتج (كاميرا أم آخر)
+        window.togglePriceInputs = function() {
+            const type = document.getElementById('pType').value;
+            if(type === 'camera') {
+                document.getElementById('cameraPrices').style.display = 'block';
+                document.getElementById('otherPrice').style.display = 'none';
+            } else {
+                document.getElementById('cameraPrices').style.display = 'none';
+                document.getElementById('otherPrice').style.display = 'block';
+            }
+        }
+
+        // دالة تغيير السعر داخل الكارت للكاميرات
         window.changePrice = function(btn, price) {
             let card = btn.closest('.u-card');
             card.querySelectorAll('.item-list-button').forEach(b => b.classList.remove('active'));
@@ -330,13 +356,13 @@
         // --- الترجمة ---
         const texts = {
             ar: { 
-                logo: "المهندس", search: "ابحث عن منتج...", sec1: "قسم كاميرات المراقبة", ordT: "اطلب خدمة الآن", 
+                logo: "المهندس", search: "ابحث عن منتج...", sec1: "قسم الكاميرات والملحقات", ordT: "اطلب خدمة الآن", 
                 lblN: "الاسم", lblP: "الهاتف", lblS: "الخدمة المطلوبة", btn: "إرسال الطلب", msgS: "تم إرسال الطلب بنجاح!",
                 copy: "جميع الحقوق محفوظة لمكتب المهندس &copy; 2026", qual: "الدقة / Quality", 
                 m2: "2 ميكا", m4: "4 ميكا", m6: "6 ميكا", cur: "د.ع"
             },
             en: { 
-                logo: "Al-Muhandis", search: "Search products...", sec1: "Security Cameras", ordT: "Order Now", 
+                logo: "Al-Muhandis", search: "Search products...", sec1: "Cameras & Accessories", ordT: "Order Now", 
                 lblN: "Name", lblP: "Phone", lblS: "Required Service", btn: "Submit Order", msgS: "Order Sent Successfully!",
                 copy: "All rights reserved to Al-Muhandis Office &copy; 2026", qual: "Quality", 
                 m2: "2 Mega", m4: "4 Mega", m6: "6 Mega", cur: "IQD"
@@ -376,16 +402,26 @@
             return Promise.all(promises);
         }
 
-        // --- إضافة منتج بالأسعار الثلاثة ---
+        // --- إضافة منتج (كاميرا أو آخر) ---
         document.getElementById('openAddProdBtn').addEventListener('click', () => openModal('addProdModal'));
         document.getElementById('saveProdBtn').addEventListener('click', async () => {
             const btn = document.getElementById('saveProdBtn');
+            const pType = document.getElementById('pType').value;
             const titleAr = document.getElementById('pAr').value;
-            const price2 = document.getElementById('pPrice2').value;
-            const price4 = document.getElementById('pPrice4').value;
-            const price6 = document.getElementById('pPrice6').value;
-
-            if(!titleAr || !price2 || !price4 || !price6) { alert("يرجى إدخال الاسم والأسعار الثلاثة!"); return; }
+            
+            // تحقق من البيانات المطلوبة حسب النوع
+            let priceData = {};
+            if(pType === 'camera') {
+                const p2 = document.getElementById('pPrice2').value;
+                const p4 = document.getElementById('pPrice4').value;
+                const p6 = document.getElementById('pPrice6').value;
+                if(!titleAr || !p2 || !p4 || !p6) { alert("يرجى إدخال الاسم والأسعار الثلاثة للكاميرا!"); return; }
+                priceData = { price2: p2, price4: p4, price6: p6 };
+            } else {
+                const pSingle = document.getElementById('pPriceSingle').value;
+                if(!titleAr || !pSingle) { alert("يرجى إدخال الاسم والسعر!"); return; }
+                priceData = { priceSingle: pSingle };
+            }
 
             btn.disabled = true; btn.innerText = "جاري رفع الصور والحفظ...";
             
@@ -395,20 +431,25 @@
                 if(fileInput.files.length > 0) imagesBase64 = await getBase64Files(fileInput.files);
 
                 const newProd = {
+                    type: pType,
                     titleAr: titleAr, titleEn: document.getElementById('pEn').value,
-                    price2: price2, price4: price4, price6: price6,
+                    ...priceData,
                     descAr: document.getElementById('dAr').value, descEn: document.getElementById('dEn').value,
                     images: imagesBase64
                 };
 
                 await push(ref(db, 'products'), newProd);
+                
+                // إعادة تعيين الفورم
                 document.querySelectorAll('#addProdModal input').forEach(i => i.value = '');
+                document.getElementById('pType').value = 'camera';
+                togglePriceInputs();
                 closeModal('addProdModal');
             } catch (error) { alert("حدث خطأ أثناء الحفظ!"); } 
             finally { btn.disabled = false; btn.innerText = "حفظ ونشر"; }
         });
 
-        // --- عرض المنتجات (التصميم الجديد Uiverse) ---
+        // --- عرض المنتجات ---
         onValue(ref(db, 'products'), (snapshot) => { productsData = snapshot.val() || {}; renderProducts(); });
 
         function renderProducts() {
@@ -423,11 +464,7 @@
                 const prod = productsData[key];
                 const title = currentLang === 'ar' ? prod.titleAr : prod.titleEn;
                 const desc = currentLang === 'ar' ? prod.descAr : prod.descEn;
-                
-                // التأكد من توافق البيانات القديمة (إن وجدت)
-                const p2 = prod.price2 || prod.price || "0";
-                const p4 = prod.price4 || prod.price || "0";
-                const p6 = prod.price6 || prod.price || "0";
+                const prodType = prod.type || 'camera'; // افتراضي كاميرا للبيانات القديمة
                 
                 // إعداد الصور
                 let mainImageHtml = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="default-svg"><path d="M20 5H4V19L13.2923 9.70649C13.6828 9.31595 14.3159 9.31591 14.7065 9.70641L20 15.0104V5ZM2 3.9934C2 3.44476 2.45531 3 2.9918 3H21.0082C21.556 3 22 3.44495 22 3.9934V20.0066C22 20.5552 21.5447 21 21.0082 21H2.9918C2.44405 21 2 20.5551 2 20.0066V3.9934ZM8 11C6.89543 11 6 10.1046 6 9C6 7.89543 6.89543 7 8 7C9.10457 7 10 7.89543 10 9C10 10.1046 9.10457 11 8 11Z"></path></svg>`;
@@ -444,6 +481,33 @@
                     }
                 }
 
+                // إعداد متغيرات السعر والدقة
+                let qualityHtml = '';
+                let initialPrice = '';
+
+                if(prodType === 'camera') {
+                    const p2 = prod.price2 || prod.price || "0";
+                    const p4 = prod.price4 || prod.price || "0";
+                    const p6 = prod.price6 || prod.price || "0";
+                    initialPrice = `${p2} ${t.cur}`;
+                    
+                    qualityHtml = `
+                        <div class="size">
+                            <span>${t.qual}</span>
+                            <ul class="list-size">
+                                <li class="item-list"><button class="item-list-button active" onclick="changePrice(this, '${p2}')">${t.m2}</button></li>
+                                <li class="item-list"><button class="item-list-button" onclick="changePrice(this, '${p4}')">${t.m4}</button></li>
+                                <li class="item-list"><button class="item-list-button" onclick="changePrice(this, '${p6}')">${t.m6}</button></li>
+                            </ul>
+                        </div>
+                    `;
+                } else {
+                    // منتج آخر (سعر واحد وبدون دقة)
+                    const pSingle = prod.priceSingle || prod.price || "0";
+                    initialPrice = `${pSingle} ${t.cur}`;
+                    // qualityHtml يبقى فارغاً
+                }
+
                 container.innerHTML += `
                     <div class="u-card searchable-item">
                         <button class="admin-only btn-sm btn-del" style="position: absolute; top: 10px; left: 10px; z-index: 20;" onclick="window.delProd('${key}')"><i class="fas fa-trash"></i> حذف</button>
@@ -457,18 +521,11 @@
                         
                         ${thumbnailsHtml}
                         
-                        <div class="size">
-                            <span>${t.qual}</span>
-                            <ul class="list-size">
-                                <li class="item-list"><button class="item-list-button active" onclick="changePrice(this, '${p2}')">${t.m2}</button></li>
-                                <li class="item-list"><button class="item-list-button" onclick="changePrice(this, '${p4}')">${t.m4}</button></li>
-                                <li class="item-list"><button class="item-list-button" onclick="changePrice(this, '${p6}')">${t.m6}</button></li>
-                            </ul>
-                        </div>
+                        ${qualityHtml}
                         
                         <div class="action">
                             <div class="price">
-                                <span>${p2} ${t.cur}</span>
+                                <span>${initialPrice}</span>
                             </div>
                         </div>
                     </div>
