@@ -5,10 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>المهندس | Al-Muhandis</title>
     
-    <!-- أيقونة الموقع في التاب (Favicon) -->
     <link rel="icon" href="images/im01.png" type="image/png">
-
-    <!-- خطوط وأيقونات -->
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -26,7 +23,7 @@
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
         body { background-color: var(--bg-color); color: var(--text-color); transition: var(--transition); padding-bottom: 70px; display: flex; flex-direction: column; min-height: 100vh;}
         
-        /* --- إخفاء العناصر الخاصة بالأدمن افتراضياً --- */
+        /* --- إخفاء العناصر الخاصة بالأدمن --- */
         .admin-only { display: none !important; }
         body.admin-active .admin-only { display: inline-flex !important; }
         body.admin-active .admin-only-block { display: block !important; }
@@ -34,11 +31,9 @@
 
         /* --- الهيدر واللوكو --- */
         header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background-color: var(--card-bg); box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
-        
         .logo-container { display: flex; align-items: center; gap: 10px; }
         .logo-img { height: 40px; width: auto; border-radius: 8px; object-fit: contain; }
         .logo { font-size: 24px; font-weight: 900; color: var(--primary-color); }
-        
         .controls { display: flex; align-items: center; gap: 15px; }
         .controls button { background: none; border: none; font-size: 20px; color: var(--text-color); cursor: pointer; transition: 0.2s; }
         .controls button:hover { color: var(--secondary-color); }
@@ -53,18 +48,83 @@
         section { padding: 20px; margin-bottom: 20px; max-width: 1000px; margin: auto; flex: 1;}
         .section-header { text-align: center; margin-bottom: 20px; color: var(--primary-color); padding-bottom: 10px; border-bottom: 2px solid var(--border-color); }
         
-        .grid { display: grid; grid-template-columns: 1fr; gap: 15px; }
+        .grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
         @media(min-width: 600px) { .grid { grid-template-columns: 1fr 1fr; } }
+
+        /* ========================================================
+           تصميم كارت المنتجات الجديد (Uiverse المُعدّل)
+           ======================================================== */
+        .u-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            padding: 1rem;
+            width: 100%;
+            background-color: var(--card-bg);
+            border-radius: 1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .u-card .image_container {
+            overflow: hidden; cursor: pointer; position: relative; z-index: 5;
+            width: 100%; height: 220px;
+            background-color: var(--bg-color); border-radius: 0.5rem;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        .u-card .image_container img { width: 100%; height: 100%; object-fit: cover; transition: 0.3s; }
+        .u-card .image_container img:hover { transform: scale(1.05); }
+
+        /* أيقونة الكاميرا الافتراضية في حال عدم وجود صورة */
+        .u-card .image_container .default-svg { width: 4rem; fill: var(--border-color); }
+
+        .u-card .title { font-size: 1.2rem; font-weight: 700; color: var(--primary-color); text-transform: capitalize; margin-top: 5px; text-align: right;}
+        html[dir="ltr"] .u-card .title { text-align: left; }
         
-        .card { background: var(--card-bg); padding: 20px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); text-align: center; position: relative; overflow: hidden; }
+        .u-card .desc-text { font-size: 0.9rem; color: var(--text-color); line-height: 1.5; text-align: right;}
+        html[dir="ltr"] .u-card .desc-text { text-align: left; }
+
+        .u-card .size { margin-top: 10px; text-align: right;}
+        html[dir="ltr"] .u-card .size { text-align: left; }
         
-        /* شريط عرض صور المنتج في الكارت */
-        .prod-images { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; margin-top: 15px; }
-        .prod-images img { width: 100px; height: 100px; object-fit: cover; border-radius: 8px; cursor: pointer; border: 1px solid var(--border-color); flex-shrink: 0; transition: 0.2s; }
+        .u-card .size > span { font-size: 0.85rem; color: var(--text-color); font-weight: bold; margin-bottom: 5px; display: block;}
+        
+        .u-card .list-size { display: flex; align-items: center; gap: 0.5rem; padding: 0; margin: 0; flex-wrap: wrap;}
+        .u-card .item-list { list-style: none; }
+
+        .u-card .item-list-button {
+            cursor: pointer; padding: 0.5rem 0.8rem; background-color: var(--bg-color);
+            font-size: 0.85rem; color: var(--text-color); font-weight: bold;
+            border: 2px solid var(--border-color); border-radius: 0.5rem;
+            transition: all 0.3s ease-in-out;
+            font-family: 'Tajawal', sans-serif;
+        }
+        .u-card .item-list-button:hover { border-color: var(--primary-color); }
+        .u-card .item-list-button.active {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+            box-shadow: inset 0px 1px 4px rgba(0,0,0,0.3);
+        }
+
+        .u-card .action {
+            display: flex; align-items: center; justify-content: center; 
+            margin-top: auto; padding-top: 15px; border-top: 1px dashed var(--border-color);
+        }
+
+        .u-card .price { font-size: 1.8rem; font-weight: 900; color: var(--secondary-color); direction: ltr; }
+        
+        /* شريط عرض الصور المصغرة */
+        .prod-images { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; margin-top: 10px; }
+        .prod-images img { width: 70px; height: 70px; object-fit: cover; border-radius: 8px; cursor: pointer; border: 1px solid var(--border-color); flex-shrink: 0; transition: 0.2s; }
         .prod-images img:hover { transform: scale(1.05); border-color: var(--secondary-color); }
-        .prod-images::-webkit-scrollbar { height: 6px; }
+        .prod-images::-webkit-scrollbar { height: 4px; }
         .prod-images::-webkit-scrollbar-thumb { background: var(--secondary-color); border-radius: 10px; }
-        
+        /* ======================================================== */
+
         form { background: var(--card-bg); padding: 25px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
         .input-group { margin-bottom: 15px; text-align: right; }
         html[dir="ltr"] .input-group { text-align: left; }
@@ -85,12 +145,10 @@
         html[dir="ltr"] .close-modal { left: auto; right: 15px; }
         .modal-title { margin-bottom: 20px; color: var(--primary-color); border-bottom: 2px solid var(--border-color); padding-bottom: 10px; text-align: center;}
 
-        /* نافذة عرض الصورة بحجم كامل (Lightbox) */
         #imageViewerModal .modal-box { background: transparent; box-shadow: none; max-width: 90%; text-align: center; padding: 0; overflow: visible;}
         #imageViewerModal .close-modal { color: white; top: -40px; right: 0; left: auto; text-shadow: 0 2px 5px rgba(0,0,0,0.5); font-size: 35px;}
         #fullScreenImage { max-width: 100%; max-height: 80vh; border-radius: 10px; object-fit: contain; }
 
-        /* أزرار وجداول الأدمن */
         table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
         th, td { padding: 10px; text-align: center; border-bottom: 1px solid var(--border-color); color: var(--text-color); }
         .btn-sm { padding: 6px 10px; border: none; border-radius: 5px; color: white; cursor: pointer; font-size: 12px; }
@@ -101,7 +159,6 @@
         @keyframes flash { 0% { background-color: rgba(255, 152, 0, 0.3); } 100% { background-color: transparent; } }
         .flashing { animation: flash 0.8s infinite alternate !important; }
 
-        /* حقوق الموقع */
         footer { text-align: center; padding: 20px; font-size: 14px; color: #888; border-top: 1px solid var(--border-color); margin-top: auto; }
     </style>
 </head>
@@ -110,7 +167,6 @@
     <!-- ==================== الهيدر ==================== -->
     <header>
         <div class="logo-container">
-            <!-- مسار الصورة النسبي للوكو -->
             <img src="images/im00.png" alt="لوكو المهندس" class="logo-img" onerror="this.style.display='none'">
             <div class="logo" id="logoText">المهندس</div>
         </div>
@@ -125,20 +181,19 @@
         </div>
     </header>
 
-    <!-- تم إضافة autocomplete="off" لمنع المتصفح من كتابة admin في البحث -->
     <div class="search-container">
         <input type="text" class="search-box" id="searchInput" placeholder="ابحث عن منتج..." autocomplete="off" name="searchField">
     </div>
 
-    <!-- ==================== القسم الوحيد المتبقي: كاميرات المراقبة ==================== -->
+    <!-- ==================== قسم كاميرات المراقبة ==================== -->
     <section>
         <h2 class="section-header" id="sec1Title"><i class="fas fa-video"></i> قسم كاميرات المراقبة</h2>
         
-        <!-- زر إضافة منتج (للأدمن فقط) -->
         <button id="openAddProdBtn" class="admin-only admin-only-block btn-add-prod">
             <i class="fas fa-plus-circle"></i> إضافة منتج جديد
         </button>
 
+        <!-- شبكة المنتجات -->
         <div class="grid" id="camerasContainer">
             <p class="empty-msg">جاري التحميل...</p>
         </div>
@@ -163,15 +218,13 @@
         </form>
     </section>
 
-    <!-- زر الواتساب مرتبط برقمك المباشر -->
     <a href="https://wa.me/9647801186074" target="_blank" class="whatsapp-btn"><i class="fab fa-whatsapp"></i></a>
 
-    <!-- الفوتر (حقوق الموقع) -->
     <footer id="copyrightText">جميع الحقوق محفوظة لدى مكتب المهندس &copy; 2026</footer>
 
     <!-- ==================== النوافذ المنبثقة (Modals) ==================== -->
     
-    <!-- 1. مستعرض الصور (Lightbox) -->
+    <!-- مستعرض الصور -->
     <div class="modal-overlay" id="imageViewerModal" style="z-index: 2000;">
         <div class="modal-box">
             <button class="close-modal" onclick="closeModal('imageViewerModal')">&times;</button>
@@ -179,30 +232,33 @@
         </div>
     </div>
 
-    <!-- 2. تسجيل دخول الإدارة -->
+    <!-- تسجيل دخول الإدارة -->
     <div class="modal-overlay" id="loginModal">
         <div class="modal-box" style="text-align: center;">
             <button class="close-modal" onclick="closeModal('loginModal')">&times;</button>
             <h2 class="modal-title">دخول الإدارة</h2>
-            <!-- منع المتصفح من الملء التلقائي لكلمة المرور -->
             <div class="input-group"><input type="password" id="adminPass" placeholder="أكتب كلمة المرور" style="text-align: center;" autocomplete="new-password"></div>
             <button id="loginSubmitBtn" class="btn-submit">تسجيل الدخول</button>
         </div>
     </div>
 
-    <!-- 3. إضافة منتج جديد (كاميرات) -->
+    <!-- إضافة منتج جديد (محدث لدعم الكوالتي والأسعار المتعددة) -->
     <div class="modal-overlay" id="addProdModal">
         <div class="modal-box">
             <button class="close-modal" onclick="closeModal('addProdModal')">&times;</button>
             <h2 class="modal-title"><i class="fas fa-box-open"></i> إضافة منتج جديد</h2>
             
-            <div class="input-group"><input type="text" id="pAr" placeholder="اسم المنتج (عربي)" required></div>
-            <div class="input-group"><input type="text" id="pEn" placeholder="اسم المنتج (انجليزي)" required></div>
-            <div class="input-group"><input type="number" id="pPrice" placeholder="السعر ($)" required></div>
+            <div class="input-group"><input type="text" id="pAr" placeholder="اسم الكاميرا/المنتج (عربي)" required></div>
+            <div class="input-group"><input type="text" id="pEn" placeholder="اسم الكاميرا/المنتج (انجليزي)" required></div>
+            
+            <!-- الأسعار المتعددة -->
+            <div class="input-group"><input type="number" id="pPrice2" placeholder="السعر لدقة 2 ميكا (د.ع)" required></div>
+            <div class="input-group"><input type="number" id="pPrice4" placeholder="السعر لدقة 4 ميكا (د.ع)" required></div>
+            <div class="input-group"><input type="number" id="pPrice6" placeholder="السعر لدقة 6 ميكا (د.ع)" required></div>
+            
             <div class="input-group"><input type="text" id="dAr" placeholder="الوصف (عربي)" required></div>
             <div class="input-group"><input type="text" id="dEn" placeholder="الوصف (انجليزي)" required></div>
             
-            <!-- حقل اختيار الصور المتعددة -->
             <div class="input-group">
                 <label>صور المنتج (يمكنك اختيار أكثر من صورة):</label>
                 <input type="file" id="pImages" accept="image/*" multiple style="background: var(--card-bg);">
@@ -212,7 +268,7 @@
         </div>
     </div>
 
-    <!-- 4. طلبات الزبائن -->
+    <!-- طلبات الزبائن -->
     <div class="modal-overlay" id="ordersModal">
         <div class="modal-box" style="max-width: 600px;">
             <button class="close-modal" onclick="closeModal('ordersModal')">&times;</button>
@@ -226,7 +282,7 @@
         </div>
     </div>
 
-    <!-- ==================== سكربت العمليات و Firebase ==================== -->
+    <!-- ==================== سكربت العمليات ==================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
         import { getDatabase, ref, push, onValue, remove, onChildAdded } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-database.js";
@@ -247,14 +303,17 @@
         const alertSound = new Audio('https://actions.google.com/sounds/v1/alarms/beep_short.ogg');
         let isInitialOrderLoad = true;
 
-        // --- إدارة النوافذ ---
         window.openModal = function(id) { document.getElementById(id).classList.add('active'); }
         window.closeModal = function(id) { document.getElementById(id).classList.remove('active'); }
-        
-        // فتح الصورة بحجم كامل
-        window.viewImage = function(src) {
-            document.getElementById('fullScreenImage').src = src;
-            openModal('imageViewerModal');
+        window.viewImage = function(src) { document.getElementById('fullScreenImage').src = src; openModal('imageViewerModal'); }
+
+        // دالة تغيير السعر داخل الكارت عند الضغط على الكوالتي
+        window.changePrice = function(btn, price) {
+            let card = btn.closest('.u-card');
+            card.querySelectorAll('.item-list-button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            let currency = currentLang === 'ar' ? 'د.ع' : 'IQD';
+            card.querySelector('.price span').innerText = price + " " + currency;
         }
 
         // --- الإدارة ---
@@ -273,12 +332,14 @@
             ar: { 
                 logo: "المهندس", search: "ابحث عن منتج...", sec1: "قسم كاميرات المراقبة", ordT: "اطلب خدمة الآن", 
                 lblN: "الاسم", lblP: "الهاتف", lblS: "الخدمة المطلوبة", btn: "إرسال الطلب", msgS: "تم إرسال الطلب بنجاح!",
-                copy: "جميع الحقوق محفوظة لمكتب المهندس &copy; 2026"
+                copy: "جميع الحقوق محفوظة لمكتب المهندس &copy; 2026", qual: "الدقة / Quality", 
+                m2: "2 ميكا", m4: "4 ميكا", m6: "6 ميكا", cur: "د.ع"
             },
             en: { 
                 logo: "Al-Muhandis", search: "Search products...", sec1: "Security Cameras", ordT: "Order Now", 
                 lblN: "Name", lblP: "Phone", lblS: "Required Service", btn: "Submit Order", msgS: "Order Sent Successfully!",
-                copy: "All rights reserved to Al-Muhandis Office &copy; 2026"
+                copy: "All rights reserved to Al-Muhandis Office &copy; 2026", qual: "Quality", 
+                m2: "2 Mega", m4: "4 Mega", m6: "6 Mega", cur: "IQD"
             }
         };
 
@@ -300,11 +361,9 @@
             document.getElementById('sec1Title').innerHTML = `<i class="fas fa-video"></i> ${t.sec1}`;
             document.getElementById('orderTitle').innerText = t.ordT; document.getElementById('lblNmae').innerText = t.lblN;
             document.getElementById('lblPhone').innerText = t.lblP; document.getElementById('lblService').innerText = t.lblS;
-            document.getElementById('btnSubmit').innerText = t.btn;
-            document.getElementById('copyrightText').innerHTML = t.copy;
+            document.getElementById('btnSubmit').innerText = t.btn; document.getElementById('copyrightText').innerHTML = t.copy;
         }
 
-        // --- قراءة الصور كـ Base64 ---
         async function getBase64Files(files) {
             const promises = Array.from(files).map(file => {
                 return new Promise((resolve, reject) => {
@@ -317,50 +376,46 @@
             return Promise.all(promises);
         }
 
-        // --- إضافة منتج ---
+        // --- إضافة منتج بالأسعار الثلاثة ---
         document.getElementById('openAddProdBtn').addEventListener('click', () => openModal('addProdModal'));
         document.getElementById('saveProdBtn').addEventListener('click', async () => {
             const btn = document.getElementById('saveProdBtn');
             const titleAr = document.getElementById('pAr').value;
-            const price = document.getElementById('pPrice').value;
+            const price2 = document.getElementById('pPrice2').value;
+            const price4 = document.getElementById('pPrice4').value;
+            const price6 = document.getElementById('pPrice6').value;
 
-            if(!titleAr || !price) { alert("يرجى إدخال الاسم والسعر!"); return; }
+            if(!titleAr || !price2 || !price4 || !price6) { alert("يرجى إدخال الاسم والأسعار الثلاثة!"); return; }
 
             btn.disabled = true; btn.innerText = "جاري رفع الصور والحفظ...";
             
             try {
-                // تحويل الصور المرفقة
                 const fileInput = document.getElementById('pImages');
                 let imagesBase64 =[];
-                if(fileInput.files.length > 0) {
-                    imagesBase64 = await getBase64Files(fileInput.files);
-                }
+                if(fileInput.files.length > 0) imagesBase64 = await getBase64Files(fileInput.files);
 
                 const newProd = {
                     titleAr: titleAr, titleEn: document.getElementById('pEn').value,
-                    price: price, descAr: document.getElementById('dAr').value,
-                    descEn: document.getElementById('dEn').value,
-                    images: imagesBase64 // تخزين مصفوفة الصور
+                    price2: price2, price4: price4, price6: price6,
+                    descAr: document.getElementById('dAr').value, descEn: document.getElementById('dEn').value,
+                    images: imagesBase64
                 };
 
                 await push(ref(db, 'products'), newProd);
                 document.querySelectorAll('#addProdModal input').forEach(i => i.value = '');
                 closeModal('addProdModal');
-            } catch (error) {
-                alert("حدث خطأ أثناء الحفظ!");
-                console.error(error);
-            } finally {
-                btn.disabled = false; btn.innerText = "حفظ ونشر";
-            }
+            } catch (error) { alert("حدث خطأ أثناء الحفظ!"); } 
+            finally { btn.disabled = false; btn.innerText = "حفظ ونشر"; }
         });
 
-        // --- عرض المنتجات ---
+        // --- عرض المنتجات (التصميم الجديد Uiverse) ---
         onValue(ref(db, 'products'), (snapshot) => { productsData = snapshot.val() || {}; renderProducts(); });
 
         function renderProducts() {
             const container = document.getElementById('camerasContainer');
             container.innerHTML = '';
             const keys = Object.keys(productsData);
+            const t = texts[currentLang];
 
             if(keys.length === 0) { container.innerHTML = `<p class="empty-msg">${currentLang==='ar'?'لا توجد منتجات حالياً.':'No products.'}</p>`; return; }
 
@@ -369,23 +424,53 @@
                 const title = currentLang === 'ar' ? prod.titleAr : prod.titleEn;
                 const desc = currentLang === 'ar' ? prod.descAr : prod.descEn;
                 
-                // توليد صور المنتج إذا وجدت
-                let imagesHtml = '';
+                // التأكد من توافق البيانات القديمة (إن وجدت)
+                const p2 = prod.price2 || prod.price || "0";
+                const p4 = prod.price4 || prod.price || "0";
+                const p6 = prod.price6 || prod.price || "0";
+                
+                // إعداد الصور
+                let mainImageHtml = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="default-svg"><path d="M20 5H4V19L13.2923 9.70649C13.6828 9.31595 14.3159 9.31591 14.7065 9.70641L20 15.0104V5ZM2 3.9934C2 3.44476 2.45531 3 2.9918 3H21.0082C21.556 3 22 3.44495 22 3.9934V20.0066C22 20.5552 21.5447 21 21.0082 21H2.9918C2.44405 21 2 20.5551 2 20.0066V3.9934ZM8 11C6.89543 11 6 10.1046 6 9C6 7.89543 6.89543 7 8 7C9.10457 7 10 7.89543 10 9C10 10.1046 9.10457 11 8 11Z"></path></svg>`;
+                let thumbnailsHtml = '';
+                
                 if(prod.images && prod.images.length > 0) {
-                    imagesHtml = `<div class="prod-images">`;
-                    prod.images.forEach(img => {
-                        imagesHtml += `<img src="${img}" onclick="viewImage('${img}')" title="اضغط للتكبير">`;
-                    });
-                    imagesHtml += `</div>`;
+                    mainImageHtml = `<img src="${prod.images[0]}" onclick="viewImage('${prod.images[0]}')">`;
+                    if(prod.images.length > 1) {
+                        thumbnailsHtml = `<div class="prod-images">`;
+                        for(let i=1; i<prod.images.length; i++){
+                            thumbnailsHtml += `<img src="${prod.images[i]}" onclick="viewImage('${prod.images[i]}')" title="اضغط للتكبير">`;
+                        }
+                        thumbnailsHtml += `</div>`;
+                    }
                 }
 
                 container.innerHTML += `
-                    <div class="card searchable-item">
-                        <button class="admin-only btn-sm btn-del" style="position: absolute; top: 10px; left: 10px; z-index: 10;" onclick="window.delProd('${key}')"><i class="fas fa-trash"></i> حذف</button>
-                        <h3 style="margin-top: 15px;">${title}</h3>
-                        <h2 style="color: var(--secondary-color); margin: 5px 0;">$${prod.price}</h2>
-                        <p>${desc}</p>
-                        ${imagesHtml} <!-- عرض الصور هنا -->
+                    <div class="u-card searchable-item">
+                        <button class="admin-only btn-sm btn-del" style="position: absolute; top: 10px; left: 10px; z-index: 20;" onclick="window.delProd('${key}')"><i class="fas fa-trash"></i> حذف</button>
+                        
+                        <div class="image_container">
+                            ${mainImageHtml}
+                        </div>
+                        
+                        <div class="title"><span>${title}</span></div>
+                        <div class="desc-text">${desc}</div>
+                        
+                        ${thumbnailsHtml}
+                        
+                        <div class="size">
+                            <span>${t.qual}</span>
+                            <ul class="list-size">
+                                <li class="item-list"><button class="item-list-button active" onclick="changePrice(this, '${p2}')">${t.m2}</button></li>
+                                <li class="item-list"><button class="item-list-button" onclick="changePrice(this, '${p4}')">${t.m4}</button></li>
+                                <li class="item-list"><button class="item-list-button" onclick="changePrice(this, '${p6}')">${t.m6}</button></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="action">
+                            <div class="price">
+                                <span>${p2} ${t.cur}</span>
+                            </div>
+                        </div>
                     </div>
                 `;
             });
@@ -422,7 +507,6 @@
         });
         setTimeout(() => { isInitialOrderLoad = false; }, 3000);
 
-        // بحث
         document.getElementById('searchInput').addEventListener('input', (e) => {
             const val = e.target.value.toLowerCase();
             document.querySelectorAll('.searchable-item').forEach(el => { el.style.display = el.innerText.toLowerCase().includes(val) ? 'block' : 'none'; });
